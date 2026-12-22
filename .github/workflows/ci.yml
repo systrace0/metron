@@ -4,12 +4,12 @@ on:
     branches: [main]
 
 jobs:
-  test:
+  check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: dtolnay/rust-toolchain@stable
         with:
-          python-version: "3.12"
-      - run: pip install -r requirements.txt pytest
-      - run: pytest
+          components: clippy
+      - run: cargo test
+      - run: cargo clippy -- -D warnings
